@@ -15981,6 +15981,8 @@ function dedupeEnumValues(node, seen = new WeakSet) {
   if (!node || typeof node !== "object" || seen.has(node))
     return node;
   seen.add(node);
+  if (node.$schema !== undefined)
+    delete node.$schema;
   if (Array.isArray(node.enum)) {
     const unique = [];
     for (const value of node.enum) {

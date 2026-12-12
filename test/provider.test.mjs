@@ -51,8 +51,8 @@ test("不支持的图片在发送前失败，采样参数被丢弃", () => {
   assert.equal(context.request.top_p, undefined);
 });
 
-test("重复的 enum 项在工具 schema 编译前去重", () => {
-  const duplicate = { type: "function", function: { name: "switch_mode", parameters: { type: "object", properties: { mode: { type: "string", enum: ["ask", "agent", "plan", "debug", "debug", "fast"] } }, required: ["mode"] } } };
+test("工具 schema 的 $schema 与重复 enum 在编译前被清理", () => {
+  const duplicate = { type: "function", function: { name: "switch_mode", parameters: { $schema: "https://json-schema.org/draft/2020-12/schema", type: "object", properties: { mode: { type: "string", enum: ["ask", "agent", "plan", "debug", "debug", "fast"] } }, required: ["mode"] } } };
   const context = prepareRequest({ ...base, tools: [duplicate], tool_choice: "auto" });
   assert.equal(context.toolsEnabled, true);
   assert.ok(context.validators.get("switch_mode")({ mode: "debug" }));
